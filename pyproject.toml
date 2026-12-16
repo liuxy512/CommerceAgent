@@ -1,0 +1,21 @@
+[project]
+name = "commerce-agent"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "psycopg[binary,pool]>=3.2",
+    "pydantic-settings",
+    "fastapi",
+    "uvicorn",
+    "mcp==1.30.0",
+    "deepagents",
+    "langgraph-checkpoint-postgres",
+    "langchain-ollama",
+    "rank-bm25",
+    "jieba",
+    "httpx[socks]>=0.29.0",
+    "qdrant-client>=1.15,<2",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "httpx", "ruff"]

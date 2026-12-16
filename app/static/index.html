@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Commerce · 售后工作台</title>
+<style>
+*{box-sizing:border-box}body{font:14px/1.65 'Segoe UI','Microsoft YaHei',sans-serif;margin:0;color:#192639;background:#f5f7fa}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer;border:0;border-radius:9px;background:none}button{padding:9px 13px;text-align:left}button:disabled{opacity:.52;cursor:default}button:hover{background:#eaf1fa}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:-.6px}h2{font-size:16px}small,.sm{font-size:12px;color:#687991}main{display:grid;grid-template-columns:236px minmax(370px,1fr) 312px;height:100dvh}aside{background:#122336;color:white;padding:24px 16px;display:flex;flex-direction:column;gap:14px;overflow:auto}.brand{display:flex;gap:10px;align-items:center;font-size:18px;letter-spacing:-.5px;font-weight:650;margin-bottom:16px}.brand i,.avatar{width:34px;height:34px;background:#31c5a1;border-radius:10px;display:grid;place-items:center;color:#102b35}aside small{color:#9aaec3;display:block;margin:10px 10px 0}aside button{color:#d3dfec;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}aside button:hover,aside button.active{background:#29425a;color:#fff}button.new{background:#264259;border:1px solid #3b536b;color:white}.account{margin-top:auto;padding-top:14px;border-top:1px solid #304256}select{background:#20374b;width:100%;padding:10px}.center{display:flex;flex-direction:column;min-width:0;background:white}header{display:flex;justify-content:space-between;align-items:center;padding:0 26px;min-height:73px;border-bottom:1px solid #e6eaf0}header small{color:#127560;background:#ebf9f4;padding:5px 10px;border-radius:20px}#chat{overflow:auto;flex:1;height:0;padding:25px clamp(18px,5%,60px)}.welcome{max-width:590px;margin:8vh auto 0}.welcome h1{margin:16px 0 6px}.welcome p{color:#67798e;margin-bottom:22px}.suggest{width:100%;display:block;margin:10px 0;padding:15px;border:1px solid #dfe6ee;border-radius:12px}.suggest b{display:block;font-size:13px;color:#11816a}.suggest span{float:right;color:#7e95a5}footer{padding:14px 6% 18px}form{border:1px solid #cedae5;border-radius:16px;box-shadow:0 4px 15px #172c490b;display:flex;padding:12px;align-items:end;gap:10px}form:focus-within{border-color:#18866f}textarea{border:0;outline:0;flex:1;resize:none;min-width:0;padding:5px}button.primary{background:#087c68;color:white;text-align:center}button.primary:hover{background:#096957}footer small{display:block;text-align:center;margin-top:8px}.right{padding:24px 20px;overflow:auto;border-left:1px solid #e4e9ef}.block{border:1px solid #e1e7ed;border-radius:12px;background:white;margin:12px 0 25px;overflow:hidden}.order{width:100%;display:flex;justify-content:space-between;align-items:center;font-size:13px;border-radius:0;border-bottom:1px solid #eef1f4}.order:last-child{border:0}.order small{display:block;font-family:monospace}.order b{font-weight:500}.step{border-left:2px solid #c4e3db;margin:0 0 0 6px;padding:0 0 17px 15px;position:relative}.step:before{content:'';position:absolute;left:-6px;top:6px;width:10px;height:10px;background:#19a689;border-radius:50%}.step.warn:before{background:#db8b42}.step small{display:block;overflow-wrap:anywhere}.step span{float:right;font-size:11px;color:#627187}#trace{margin-top:18px}.bubble{width:fit-content;max-width:92%;padding:12px 16px;border-radius:4px 15px 15px;background:#f1f4f8;margin:6px 0 20px;white-space:pre-wrap;overflow-wrap:anywhere}.user{margin-left:auto;color:white;background:#136e64;border-radius:15px 4px 15px 15px}.card{border:1px solid #a5d7cb;border-radius:14px;padding:20px;background:#f5fcfa;margin:6px 0 18px}.card p{margin:8px 0}.card button{margin:10px 8px 0 0}.error{color:#ae472c}.receipt{font:12px monospace;overflow-wrap:anywhere;margin-top:10px;color:#087c68}#notice{padding:0 6%}#history{overflow:auto;min-height:72px}#faultbox{display:none}svg{vertical-align:middle}#toggle{display:none}
+@media(max-width:1000px){main{grid-template-columns:195px 1fr}.right{display:none}#toggle{display:block}.right.open{display:block;position:fixed;right:0;top:73px;bottom:0;background:#f5f7fa;width:300px;box-shadow:-4px 4px 20px #1232}}
+@media(max-width:650px){main{display:flex;flex-direction:column}.center{flex:1;min-height:0}aside{flex-direction:row;padding:8px;align-items:center;gap:8px;min-height:60px;flex-shrink:0}.brand,aside small,#history{display:none}.account{margin:0;border:0;padding:0;min-width:140px}header{min-height:55px;padding:0 12px}header small{font-size:10px}.welcome{margin:8px auto}.right.open{top:115px}h1{font-size:21px}#chat{padding:15px}footer{padding:8px 12px}}
+details{font-size:12px;background:#fff;border:1px solid #dae4ec;border-radius:8px;padding:7px;margin:6px 0}summary{cursor:pointer;color:#087c68}details p{margin:0 0 6px}.reportLink{display:block;color:#087c68;text-decoration:none;margin:16px 0;font-size:13px}#mem{padding:12px;margin:8px 0 15px;border:1px solid #cce3df;border-radius:12px;background:#f4fbfa;font-size:13px}
+#mem small,#mem b{display:block}#mem b{color:#126654}#mem small{margin-top:4px}
+#mem button{padding:4px 8px;margin:6px 5px 0 0;font-size:12px;background:white;color:#086655;border:1px solid #bfdcd6;border-radius:6px}
+#mem button:hover{background:#dff1ec}#mem hr{height:1px;background:#d6e9e6;border:none;margin:10px 0}
+details.purchase{margin:0;padding:0;border:0;border-bottom:1px solid #e3eaef;border-radius:0}
+.purchase summary{padding:10px 9px;background:#fafcfd;font-weight:600}
+.purchase .order{padding:10px;gap:4px}.order span{white-space:nowrap;font-variant-numeric:tabular-nums}.order.target{background:#e2f6ef}
+.purchase .order small{font:11px/1.55 system-ui;margin-top:2px;overflow-wrap:anywhere}
+.card p{overflow-wrap:anywhere}.order b{min-width:0}#mem{overflow-wrap:anywhere}</style>
+<main><aside><div class="brand"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 8h16l1 13H3L4 8ZM8 10V7a4 4 0 0 1 8 0v3M8 14q4 5 8 0"/></svg></i>Commerce</div><button class="new" id="new">＋　新建会话</button><a class="reportLink" style="color:#8fe9d2" href="/data" target="_blank" rel="noopener">数据与知识库 ↗</a><small>最近会话</small><div id="history"></div><div class="account"><select id="account" aria-label="选择演示账号"><option value="U01">演示顾客 · U01</option><option value="U02">演示顾客 · U02</option><option value="R0001">公开数据演示 · R0001</option><option value="R0002">公开数据演示 · R0002</option></select></div></aside>
+<section class="center"><header><h2>售后工作台</h2><small>●　本地模型</small><button id="toggle">订单与记忆</button></header><div id="chat" aria-live="polite"></div><div id="notice" role="status"></div><footer><form><textarea id="msg" aria-label="售后需求" maxlength="800" placeholder="输入订单号和售后需求…" rows="2"></textarea><button class="primary" id="send">发送 ↑</button></form><small>模拟店铺 · 业务日期 2026/12/12 · 不产生真实订单或退款</small><label id="faultbox"><input type="checkbox" id="fault">模拟提交回执丢失</label></footer></section>
+<section class="right"><h2>会话记忆</h2><div id="mem" aria-live="polite"></div><h2>我的订单</h2><div id="orders" class="block"></div><h2>执行轨迹</h2><div id="trace"></div></section></main>
+<script>
+const $=id=>document.getElementById(id),add=(el,tag,t,cls='')=>{let n=document.createElement(tag);n.textContent=t;n.className=cls;el.append(n);return n}
+let tid='',busy=false,card=null,account='U01'
+async function api(path,body){let r=await fetch(path,body?{method:'POST',headers:{'content-type':'application/json','x-shop':'local'},body:JSON.stringify(body)}:{});if(!r.ok)throw Error((await r.json().catch(()=>({}))).detail||'服务暂时不可用，请刷新后核对进度');return r.json()}
+async function task(fn,status=''){if(busy)return;busy=true;$('notice').className='sm';$('notice').textContent=status;lock();try{await fn();$('notice').textContent=''}catch(e){$('notice').className='error';$('notice').textContent=e.message}finally{busy=false;lock()}}
+function lock(){document.querySelectorAll('button,select').forEach(n=>n.disabled=busy);$('send').disabled=$('msg').disabled=busy||!!card}
+const names={'white-41':'白色运动鞋 · 41 码','black-40':'黑色运动鞋 · 40 码',audio:'耳机',cup:'定制杯',private:'随身配件'}
+let eventsList=[],searchLessons={},prefs=[],shopping={},focusOrder={},savedOrder=null,expiryTimer
+function showMemory(){
+ const area=$('mem');area.replaceChildren();clearTimeout(expiryTimer)
+ let f=focusOrder
+ if(f?.expires*1000<=Date.now())f=focusOrder={}
+ const run=(label,fn)=>{let b=add(area,'button',label);b.onclick=()=>task(fn);return b}
+ if(eventsList.length){
+    const box=add(area,'details','')
+    add(box,'summary','最近推荐 · '+eventsList.length+' 条')
+    add(box,'small','保留 30 天，最多展示 64 条。移除后仍保留原对话。')
+    for(const ev of eventsList){
+      add(box,'p',new Date(ev.at*1000).toLocaleDateString()+' · '+ev.title+' · '+ev.ids.join(' / '))
+      if(!card){
+        let btn=add(box,'button','移除记录')
+        btn.onclick=()=>task(async()=>{await api('/memory/episodes/'+ev.eid+'/remove',{});render(await api('/threads/'+tid))})
+      }
+    }
+ }
+ if(Object.keys(searchLessons).length){
+    add(area,'b','可复用检索经验')
+    for(let [key,n] of Object.entries(searchLessons))add(area,'small',key+' · '+n+' 个会话')
+    if(!card)run('清除检索经验',async()=>{await api('/memory/lessons/clear',{});searchLessons={};showMemory()})
+ }
+ if(shopping?.expires*1000>Date.now()){
+    add(area,'b','正在选购 · '+shopping.title)
+    add(area,'small',[shopping.color,shopping.hours,shopping.ip].filter(Boolean).join(' · ')||'未限定颜色或续航')
+    if(shopping.ids?.length)add(area,'small',shopping.ids.join(' / '))
+    add(area,'small','本会话有效至 '+new Date(shopping.expires*1000).toLocaleTimeString())
+    if(!card)run('清除本会话记忆',async()=>render(await api('/threads/'+tid+'/memory/clear',{})))
+    expiryTimer=setTimeout(showMemory,Math.max(50,shopping.expires*1000-Date.now()+50))
+ }else if(f?.order){
+    let origin=({purchase:'从购买记录找到',saved:'从账号恢复',thread:'沿用本会话',explicit:'本轮已核验'})[f.source]
+    add(area,'b',f.order+' · '+origin)
+    if(f.label)add(area,'small','第'+f.position+'件 · '+f.label)
+    if(f.multi&&!f.label)add(area,'small',f.await_selection?'退货前请选择商品':'等待选择商品')
+    else add(area,'small',(f.unused==null?'使用状态待确认':f.unused?'顾客说未使用':'顾客说已使用')+(f.await_return?' · 等待补充退货信息':''))
+    add(area,'small','会话记忆到 '+new Date(f.expires*1000).toLocaleTimeString())
+    if(savedOrder!==f.order)run('记住这单',async()=>render(await api('/threads/'+tid+'/memory/save',{}))).title='当前账号保存一个订单号，30 天有效。新保存会替换旧订单。'
+    if(!card)run('清除本会话记忆',async()=>render(await api('/threads/'+tid+'/memory/clear',{}))).title='保留对话记录，不再将之前的内容传给模型'
+    expiryTimer=setTimeout(showMemory,Math.max(50,f.expires*1000-Date.now()+50))
+ }else{
+    add(area,'b','当前会话未关联订单')
+    add(area,'small','核验订单后，可接着说“这单”“没用过”，30 分钟内有效。')
+ }
+ add(area,'hr','')
+ add(area,'b','跨会话商品偏好')
+ add(area,'small','仅按明确指令保存，30 天有效。删除偏好后历史对话仍保留。')
+ for(const x of prefs){
+    if(x.expires*1000<=Date.now())continue
+    add(area,'small',x.category+' · '+x.preference+' · 第 '+x.revision+' 版 · '+new Date(x.expires*1000).toLocaleDateString()+' 到期')
+    if(!card)run('移除'+x.preference,async()=>{let r=await api('/memory/preference/remove',{category:x.category,attr:x.attr,entry_id:x.entry_id,revision:x.revision});prefs=r.preferences;if(shopping?.basis&&shopping.title===x.category)shopping={};showMemory()})
+ }
+ if(!card)run('试着记住偏好',async()=>{$('msg').value='记住，我买无线耳机喜欢蓝色，续航6小时';$('msg').focus()})
+ add(area,'hr','')
+ if(savedOrder){
+    add(area,'b','账号已记住 '+savedOrder)
+    add(area,'small','跨会话只保存订单号，30 天有效。')
+    if(!card)run('接着查这单',async()=>{$('msg').value='上次那单实付多少钱？';$('msg').focus();area.parentNode.classList.remove('open')})
+    run('移除保存',async()=>{await api('/memory/forget',{});savedOrder=null;showMemory()})
+ }else{add(area,'small','点“记住这单”后，新会话可用“上次那单”查询。只保存一个订单号，30 天有效。')}
+}
+async function list(){let d=await api('/threads');if(account!==d.user){focusOrder={};shopping={};eventsList=[];searchLessons={}};account=d.user;prefs=d.preferences||[];savedOrder=d.pinned;showMemory();$('account').value=account;$('history').replaceChildren();for(let x of d.threads){let b=add($('history'),'button',x.title,x.tid===tid?'active':'');b.onclick=()=>task(()=>openThread(x.tid))}const orders=$('orders');orders.replaceChildren()
+const groups=new Map()
+for(let o of d.orders){
+ let box=orders
+ if(o.item_count>1){
+    if(!groups.has(o.id)){
+      let group=add(orders,'details','','purchase')
+      const tag=({pending:'待处理',processed:'已处理',cancelled:'已取消',delivered:'已签收'})[o.status]||o.status
+      add(group,'summary',o.id+' · '+o.item_count+' 件 · '+tag)
+      group.open=o.id===focusOrder?.order||(!focusOrder?.order&&['W4864669','W7728728','W4680317'].includes(o.id))
+      groups.set(o.id,group)
+    }
+    box=groups.get(o.id)
+ }
+ let b=add(box,'button','','order')
+ let l=add(b,'b',(o.item_count>1?'第'+o.position+'件　':'')+(o.title||names[o.sku]||o.sku))
+ add(l,'small',o.item_count>1?o.label.split(' · ').slice(1).join(' · '):o.id+(o.id.startsWith('W')?' · '+o.status:''))
+ add(b,'span','¥'+(o.paid_cents/100).toFixed(2))
+ if(o.id===focusOrder?.order&&o.position===focusOrder.position)b.classList.add('target')
+ b.onclick=()=>{if(!card){$('msg').value='订单 '+o.id+(o.item_count>1?' 第'+o.position+'件 ':' ');$('msg').focus();$('trace').parentNode.classList.remove('open')}}
+}
+return d}
+async function openThread(id){tid=id;localStorage.setItem('commerce-'+account,id);$('msg').value='';render(id?await api('/threads/'+id):{messages:[]});await list()}
+async function init(id){if(id)await api('/demo/login',{account:id});let d=await list();let old=localStorage.getItem('commerce-'+account);await openThread(d.threads.some(x=>x.tid===old)?old:'')}
+function render(d){let c=$('chat');c.replaceChildren();card=d.card;eventsList=d.episodes||[];searchLessons=d.lessons||{};prefs=d.preferences||[];shopping=d.shopping||{};focusOrder=d.focus||{};if('pinned' in d)savedOrder=d.pinned;showMemory();let steps=[],usage=null
+if(!d.messages.length){let w=add(c,'div','','welcome');add(w,'div','AI','avatar');add(w,'h1','今天想处理哪笔订单？');add(w,'p','我可以查订单、核对售后政策，也可以帮你申请退换货。提交前会先请你确认。')
+for(let [k,t] of (account==='U01'?[['找商品','看看有哪些黑色无线耳机。'],['查实付金额','订单 A701 付了多少钱？'],['换货','A701 的白鞋没穿过，请帮我换成 42 码。'],['缺货改退','A701 的白鞋没穿过，请换成 43 码，缺货就帮我退货。']]:account==='U02'?[['查实付金额','帮我查一下 B702 的实付金额。']]:[])){let b=add(w,'button','','suggest');add(b,'span','↗');add(b,'b',k);add(b,'div',t);b.onclick=()=>{$('msg').value=t;$('msg').focus()}}}
+for(let m of d.messages){if(m.role!=='user')add(c,'small','售后助手');let b=add(c,'div',m.content,'bubble '+m.role);if(m.receipt)add(b,'div','申请号 '+m.receipt.id,'receipt');if(m.trace){steps=m.trace;usage=m.usage}}
+if(d.draft&&!card){
+  const x=d.draft,box=add(c,'div','','card'),thread=d.tid
+  add(box,'h2','要记住'+x.category+'的偏好吗？')
+  for(const v of x.changes)add(box,'p',v.label+' · '+(v.old?v.old+' → ':'新增 ')+v.new)
+  add(box,'small',x.signal+' · 确认后保存 30 天。发送新消息或到 '+new Date(x.expires*1000).toLocaleTimeString()+' 自动取消本次提议。')
+  const controls=add(box,'div','')
+  for(const [choice,label] of [['accept','确认保存'],['dismiss','不保存']]){
+    const btn=add(controls,'button',label)
+    btn.type='button'
+    btn.onclick=()=>task(async()=>{render(await api('/threads/'+thread+'/preference',{token:x.token,choice}));await list()})
+  }
+}
+if(card){let b=add(c,'div','','card');let k={return:'退货',exchange:'换货',ticket:'转人工'}[card.kind];add(b,'h2','确认'+k+'方案');add(b,'p','订单 '+card.order_id+' · '+(card.kind==='return'?'预计退款 ¥'+(card.amount_cents/100).toFixed(2):card.target||card.reason));if(card.item_label)add(b,'p','仅处理 '+card.item_label);if(card.policy)add(b,'p','商品未使用 · 政策 '+card.policy);add(b,'small','有效至 '+new Date(card.expires*1000).toLocaleTimeString()+'，取消后不会提交。');add(b,'div','');for(let [x,t] of [['approve','确认提交'],['reject','取消']]){let btn=add(b,'button',t,x==='approve'?'primary':'');btn.onclick=()=>task(async()=>{let {proposal_id,digest,interrupt_id}=card;render(await api('/threads/'+tid+'/decision',{proposal_id,digest,interrupt_id,decision:x}))},'正在核验方案与申请状态…')}}
+let tr=$('trace');tr.replaceChildren();if(!steps.length&&!usage?.recall)add(tr,'small','发送消息后，这里会显示实际调用的工具和耗时。')
+if(usage?.recall){
+ const r=usage.recall
+ add($('trace'),'p','历史召回 · '+({structured:'按商品或时间',fallback:'向量不可用', 'qwen-embedding':'千问向量'}[r.mode]||r.mode)+(r.score!==undefined?' · 得分 '+r.score:'')+(r.at?' · 来源 '+new Date(r.at*1000).toLocaleString():'')+(r.sku?' · 已核对 '+r.sku:''))
+}
+if(usage?.harness){
+ const h=usage.harness, names={get_order:'核对订单',get_progress:'查进度',check_stock:'查库存',search_policy:'查政策',prepare_request:'拟定方案'};
+ const box=add(tr,'div','','step '+(h.stop?'warn':''));
+ add(box,'b',h.plan?'核验后计划 · '+h.plan.goal:'本轮执行')
+ if(h.initial){const details=add(box,'details','');add(details,'summary','查看千问初始计划');add(details,'small',h.initial.goal+' · '+h.initial.steps.map(x=>names[x]||x).join(' → '))}
+ if(h.plan)add(box,'small',h.plan.steps.map(x=>names[x]||x).join(' → '))
+ add(box,'small','决策模型 '+h.model_calls+'/8 · 审批前工具 '+h.mcp_calls+'/12 · '+(h.elapsed_ms/1000).toFixed(1)+' 秒')
+ for(const [i,d] of (h.decisions||[]).entries()){
+ const o=d.observation,a=d.proposal.map(p=>[names[p.tool]||p.tool,p.kind||p.action,p.size].filter(Boolean).join(' ')).join('、')
+ add(box,'small',(i+1)+' · 库存 '+(o.available??'未知')+' · '+(o.readonly?'只读':o.conditional_return?'授权缺货退货':'按原请求')+' · 模型提议 '+a+(d.changed?' · 目标调整':'')+(o.history?' · 参考 '+o.history.sessions+' 次历史确认':''))
+ for(const b of d.blocked)add(box,'small','拦截 · '+b)
+ }
+ for(const note of h.notes)add(box,'small',note)
+ if(steps.length)add(tr,'b','实际工具调用')
+}
+if(usage?.input_tokens){let stat=add(tr,'div','','sm');stat.style.marginBottom='14px';stat.textContent='本轮输入 '+usage.input_tokens+' · 输出 '+usage.output_tokens+' tokens'}
+for(let a of steps){let v=add(tr,'div','','step '+(a.code==='OK'?'':'warn'));add(v,'span',a.ms+' ms');add(v,'b',({find_purchases:'查找历史购买',find_product:'查询商品规格',get_order:'核对订单',list_orders:'查找订单',check_stock:'查询库存',search_policy:'匹配政策',prepare_request:'拟定方案',commit_request:'提交申请',get_receipt:'核对回执',get_progress:'查询进度'})[a.name]);add(v,'small',a.name+' · '+a.code);add(v,'small',Object.values(a.args).filter(x=>typeof x!=='boolean').join(' / ')+(a.stock!=null?' · 库存 '+a.stock:''));if(a.cards?.length)add(v,'small',a.cards.join(' / '))
+if(a.item_count){let shown=a.positions?.map(n=>'第'+n+'件').join('、');add(v,'small',a.item_count+' 件商品 · '+({selected:'已选 '+shown,ambiguous:'待选 '+shown,conflict:'信息冲突',multiple:'需逐件办理'})[a.selection])}
+if(a.evidence?.length){let box=add(v,'details','');add(box,'summary','查看 '+a.evidence.length+' 条商品依据');for(let e of a.evidence){add(box,'small',e.id);add(box,'b',e.title);add(box,'p',e.body)}}
+if(a.search_query){add(v,'small',(a.attempt>1?'补检':a.follow?'追问改写':'检索词')+' · '+a.search_query);add(v,'small',({qwen:'千问重排',rrf:'重排不可用，保留融合排序',empty:'规格无匹配',exact:'编号精确匹配'})[a.ranker]+' · '+a.rank_ms+' ms');if(a.scores&&Object.keys(a.scores).length){const d=add(v,'details','');add(d,'summary','查看候选相关性');for(const [id,score] of Object.entries(a.scores).sort((a,b)=>b[1]-a[1]))add(d,'small',id+' · '+score.toFixed(4)+(a.selected?.includes(id)?' · 入选':''))}if(a.shown?.length)add(v,'small','答复引用 · '+a.shown.join(' / '));if(a.retry)add(v,'small','证据不足，改查 '+a.retry)}
+if(a.retrieval){let r=a.retrieval;add(v,'small',r.mode==='hybrid'?'混合检索 · BM25 '+r.lexical+' / 向量 '+r.dense+' · RRF · '+r.ms+' ms':'关键词检索 · '+(r.reason||'无查询'));if(r.storage)add(v,'small',(r.storage==='cloud'?'Qdrant Cloud':'Qdrant 内存')+' · '+r.scope)}
+if(a.policy_id){let box=add(v,'details','');add(box,'summary',a.policy_id+' · '+a.days+' 天');for(let hit of a.matches||[]){add(box,'small',hit.id);add(box,'p',hit.text)}}}
+c.scrollTop=c.scrollHeight}
+$('new').onclick=()=>task(()=>openThread(''));$('toggle').onclick=()=>$('trace').parentNode.classList.toggle('open')
+$('account').onchange=()=>task(()=>init($('account').value))
+$('msg').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!e.shiftKey){e.preventDefault();$('send').click()}}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();let message=$('msg').value.trim();if(!message||busy||card)return;task(async()=>{if(!tid){tid=(await api('/threads',{})).tid;localStorage.setItem('commerce-'+account,tid)}let d=await api('/threads/'+tid+'/messages',{message,client_message_id:crypto.randomUUID(),fault:$('fault').checked});$('msg').value='';render(d);await list()},'正在查询并核对信息…')}
+task(async()=>{if((await api('/health')).test)$('faultbox').style.display='block';try{await init()}catch(e){if(e.message.includes('演示账号'))await init('U01');else throw e}})
+</script></html>

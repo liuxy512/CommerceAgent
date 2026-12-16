@@ -1,0 +1,13 @@
+{
+  "source_rows": 541909,
+  "kept_rows": 539392,
+  "cancellation_rows": 9288,
+  "missing_fields": 1454,
+  "anonymous_rows": 132603,
+  "invalid_value": 1063,
+  "invoices": 23796,
+  "stock_codes": 3938,
+  "customers": 4371,
+  "source_sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+  "csv_sha256": "04d4646b37f6ad530d14fe1347b8ebb88eaf2d90a5cc3efabfd0de1c920b5bcd"
+}

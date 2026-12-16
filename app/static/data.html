@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据与知识库 · CommerceAgent</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;background:#f5f8fa;color:#162e40;padding:22px;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,form,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:32px}
+a{color:#087765;text-decoration:none}small,#note,#count,footer{color:#53677a;font-size:13px}
+h1{font-size:28px;margin:0 0 12px}p{margin:0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px;margin:15px 0 30px}
+article,section div{background:white;padding:16px 20px;border:1px solid #dae5ec;border-radius:12px}
+section strong{display:block;font-size:25px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+input,button{font:inherit;padding:8px 15px;color:inherit;border-radius:9px;border:1px solid #cddae4;background:#fff}
+input{min-width:150px;flex:1}button{cursor:pointer}button:hover{border-color:#087765}
+button.active,form button{background:#087765;color:white;border-color:#087765}form{margin:16px 0 8px}
+#count{margin:16px 0 6px}article{margin-bottom:8px;overflow-wrap:anywhere}article p{white-space:pre-line;margin:6px 0}article a{font-size:13px}
+.line{justify-content:space-between}footer{margin-top:32px;padding:16px 0;border-top:1px solid #d3e0e7}
+#rag{border:1px solid #c6e3db;background:#edf9f5;padding:13px 17px;border-radius:10px;margin:-12px 0 22px;font-size:14px}
+#rag a{float:right;font-weight:600;margin-left:6px}#rag small{display:block}
+#rag.wait{background:#fffbeb;border-color:#ead39a}article small{overflow-wrap:anywhere}
+</style>
+<header><a href="/">← Commerce　售后工作台</a></header>
+<h1>数据与知识库</h1>
+<p>模拟订单可用于办理售后。历史交易仅供检索，参考政策不参与审批。</p>
+<section id="totals"></section>
+<div id="rag"><strong id="indexInfo">正在读取向量索引…</strong><small id="route"></small></div>
+<nav><button data-key="catalog">商品规格</button><button data-key="reference">参考政策</button><button data-key="history">历史交易</button></nav>
+<form><input maxlength="80" id="query" aria-label="检索内容"><button>检索</button></form>
+<p id="note"></p><div id="count" role="status"></div><main></main>
+<footer>数据来源　<a href="https://github.com/sierra-research/tau-bench/tree/main/tau_bench/envs/retail">τ-bench Retail</a> · MIT　/　
+<a href="https://doi.org/10.24432/C5BW33">Chen, D. (2015). Online Retail. UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。历史表去除无效行，重新编码顾客，保留取消交易。</footer>
+<script>
+const $=q=>document.querySelector(q), views={
+ catalog:['无线耳机','按中文品类、英文规格或 SKU 搜索，例如黑色续航6小时的无线耳机、净化室内空气。显示相关度最高的 12 个规格。'],
+ reference:['退货','只读教学资料，含英文原文分段与中文改写。实际办理以本店下单日对应政策为准。'],
+ history:['536365','查发票号、货号或至少 3 个字符的英文品名，如 HEART。最多显示 30 行，单价为英镑，C 开头表示取消。']};
+let scope='catalog',seq=0,poll
+function status(index,mode){
+ const storage=index.storage==='cloud'?'Qdrant Cloud':'Qdrant 内存模式'
+ const state=index.ready?index.total+' 条 · '+index.dimensions+' 维':index.indexing?'正在建索引 '+index.progress+' / '+index.total:'向量索引暂不可用'
+ $('#indexInfo').textContent=storage+' · '+state
+ const route=scope==='history'?'仅查询历史交易库，未使用向量检索':mode?.mode==='hybrid'?'BM25 召回 '+mode.lexical+' 条 · 向量召回 '+mode.dense+' 条 · RRF 融合与规格筛选 · '+mode.ms+' ms':mode?.mode==='bm25'?'当前使用关键词检索 · '+({indexing:'索引准备中',embedding:'检查本地嵌入模型',vector:'检查向量库连接',config:'检查云端配置'})[mode.reason]:'输入关键词开始检索'
+ $('#route').textContent=route
+ $('#rag').classList.toggle('wait',!index.ready||mode?.mode==='bm25')
+ clearTimeout(poll)
+ if(index.indexing)poll=setTimeout(async()=>{try{let st=await(await fetch('/rag/status')).json();if(st.ready)search();else status(st,mode)}catch{}},2000)
+}
+function add(parent,tag,txt){const node=document.createElement(tag);node.textContent=txt;parent.append(node);return node}
+async function search(){
+ const n=++seq,main=$('main');main.replaceChildren();$('#count').textContent='检索中…';
+ try{
+ const res=await fetch('/data/query?'+new URLSearchParams({scope,q:$('#query').value}));
+ if(!res.ok)throw Error();
+ const {items,stats,index,retrieval}=await res.json();if(n!==seq)return;status(index,retrieval);
+ $('#totals').replaceChildren();
+ for(const [k,t] of Object.entries({orders:'模拟订单',lines:'订单明细',catalog:'商品规格卡',refs:'参考政策片段',history:'历史交易明细'})){
+ let box=add($('#totals'),'div','');add(box,'small',t);add(box,'strong',stats[k].toLocaleString('en-US'))}
+ $('#count').textContent=items.length?'本次展示 '+items.length+' 条':scope==='history'&&!stats.history?'未安装历史数据，请参考项目说明。':'没有匹配结果，请更换关键词。';
+ for(const x of items){let card=add(main,'article',''),line=add(card,'div','');line.className='line';
+ add(line,'b',x.title);if(scope==='history'){
+ add(line,'small','发票 '+x.invoice+' · 货号 '+x.sku);
+ add(card,'p',x.invoiced_at.replace('T',' ')+'　'+x.country+'　数量 '+x.units+'　单价 £'+x.price);
+ }else{add(line,'small',x.id+(x.score?' · BM25 第 '+(x.bm25_rank||'—')+' 名 · 向量第 '+(x.vector_rank||'—')+' 名 · RRF '+x.rrf.toFixed(5)+(x.exact_title?' · 品名匹配':''):''));add(card,'p',x.body);let a=add(card,'a','查看原始资料 ↗');a.href=x.source;a.target='_blank';a.rel='noopener'}}
+ }catch{if(n===seq)$('#count').textContent='查询失败，请检查本地服务。'}
+}
+function select(k){scope=k;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',k===b.dataset.key);
+ $('#query').value=views[k][0];$('#note').textContent=views[k][1];search()}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>select(b.dataset.key);
+$('form').onsubmit=e=>{e.preventDefault();search()};select('catalog');
+</script></html>
